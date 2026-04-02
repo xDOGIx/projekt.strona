@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Kochasz mnie?</title>
+
+<style>
+    body {
+        text-align: center;
+        font-family: Arial, sans-serif;
+        margin-top: 100px;
+        overflow: hidden;
+        background: #ffe6f0;
+    }
+
+    h1 {
+        font-size: 40px;
+        z-index: 2;
+        position: relative;
+    }
+
+    button {
+        padding: 15px 30px;
+        font-size: 20px;
+        margin: 20px;
+        cursor: pointer;
+        position: relative;
+        z-index: 2;
+    }
+
+    #tak {
+        transition: transform 0.2s;
+        background: #ff4d88;
+        color: white;
+        border: none;
+        border-radius: 10px;
+    }
+
+    #nie {
+        position: absolute;
+        background: #ccc;
+        border: none;
+        border-radius: 10px;
+    }
+
+    /* SERDUSZKA */
+    .heart {
+        position: absolute;
+        color: red;
+        font-size: 20px;
+        animation: float 5s linear infinite;
+    }
+
+    @keyframes float {
+        0% {
+            transform: translateY(100vh);
+            opacity: 1;
+        }
+        100% {
+            transform: translateY(-10vh);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<h1>Kochasz mnie Zuziu? ❤️</h1>
+
+<button id="tak">TAK</button>
+<button id="nie">NIE</button>
+
+<script>
+    const tak = document.getElementById("tak");
+    const nie = document.getElementById("nie");
+
+    let scale = 1;
+
+    tak.addEventListener("click", () => {
+        alert("Wiedziałem 😍❤️");
+    });
+
+    nie.addEventListener("mouseover", () => {
+        const x = Math.random() * (window.innerWidth - 100);
+        const y = Math.random() * (window.innerHeight - 50);
+
+        nie.style.left = x + "px";
+        nie.style.top = y + "px";
+
+        scale += 0.2;
+        tak.style.transform = `scale(${scale})`;
+    });
+
+    // GENEROWANIE SERDUSZEK
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerText = "❤️";
+
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+        heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 5000);
+    }
+
+    setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
